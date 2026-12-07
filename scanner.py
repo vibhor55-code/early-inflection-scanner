@@ -67,9 +67,18 @@ def fetch_nse_symbols() -> pd.DataFrame:
         except Exception as exc:
             print(f"NSE fetch failed for {url}: {exc}")
 
-    if os.path.exists(NSE_CACHE_FILE):
+ if os.path.exists(NSE_CACHE_FILE):
         print("Using cached data/nse_equities.csv")
-        return pd.read_csv(NSE_CACHE_FILE)
+        df = pd.read_csv(NSE_CACHE_FILE)
+        df.columns = [c.strip().upper() for c in df.columns]
+        series_col = next((c for c in df.columns if "SERIES" in c), None)
+        if series_col:
+            df = df[df[series_col].astype(str).str.strip().isin(["EQ", "BE"])]
+        name_col = next((c for c in df.columns if "NAME" in c), "SYMBOL")
+        return pd.DataFrame({
+            "SYMBOL": df["SYMBOL"].astype(str).str.strip().str.upper(),
+            "NAME": df[name_col].astype(str).str.strip(),
+        }).drop_duplicates(subset=["SYMBOL"])
 
     raise RuntimeError(
         "Could not fetch NSE symbol list and data/nse_equities.csv does not exist. "
