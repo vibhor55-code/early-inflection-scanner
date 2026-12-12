@@ -1,9 +1,9 @@
 {
-  "last_updated_ist": "07 Dec 2026, 10:28 PM IST",
-  "universe_scanned": 2611,
-  "qualified_setups": 53,
+  "last_updated_ist": "12 Dec 2026, 11:02 AM IST",
+  "universe_scanned": 2615,
+  "qualified_setups": 0,
   "tier1_overlaps": 0,
   "benchmark": "^CRSLDX",
   "benchmark_3m_pct": 6.0,
-  "benchmark_12m_pct": 2.2
+  "benchmark_12m_pct": 2.1
 }
